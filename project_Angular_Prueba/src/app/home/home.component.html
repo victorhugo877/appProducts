@@ -1,0 +1,74 @@
+<app-nav></app-nav>
+<div class="contenedor">
+    <div class="container-app-prueba">
+        <div class="header-app">
+            <img class="header-app-img" src="../../assets/img/pngegg.png" alt="">
+        </div>
+        <div class="body-app">
+            <div class="body-app-title-container">
+                <p class="body-app-title">Lista de Poductos</p>
+            </div>
+            
+            <mat-form-field class="body-app-select" appearance="fill">
+            <mat-label>Filtrar por categoría</mat-label>
+                <input
+                    matInput
+                    type="text"
+                    placeholder="Escribe una categoría..."
+                    [(ngModel)]="searchCategory"
+                    (ngModelChange)="filterByCategory()" />
+            </mat-form-field>
+
+            <mat-form-field class="example-form-field" appearance="fill">
+                <form [formGroup]="nameProducts">
+                    <div class="inputs-row">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="nameProd"
+                        placeholder="Nombre Producto..." />
+
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="priceProd"
+                        placeholder="Precio Producto..." />
+                    </div>
+                </form>
+
+                <button class="example-form-field-button" matSuffix mat-icon-button (click)="addNewProduct()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </mat-form-field>
+            <div class="body-app-title-container">
+                <p class="body-app-title">{{ optionSelected }}</p>
+            </div>
+            <mat-divider></mat-divider>
+            <div class="container-products-list">
+                <ng-container *ngIf="isDataProducts; else notData">
+                    <div class="task-produc-list" *ngFor="let item of filteredProducts; let i = index; trackBy: trackById">
+                        <div class="task-products">
+                            <p>
+                                <mat-checkbox>
+                                    Producto: {{ item?.name }} - 
+                                    Precio: {{ item?.price }} - 
+                                    Categoria: {{ item?.category }} -
+                                    {{ item?.available ? 'Disponible' : 'No disponible' }}
+                                </mat-checkbox></p>
+                        </div>
+                        <div class="task-products-close">
+                            <mat-icon (click)="deletedTask(item.id)">close</mat-icon>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-template #notData>
+                    <p> No Data</p>
+                </ng-template>
+            </div>
+
+            <div class="body-app-title-container" *ngIf="isDataProducts">
+                <p class="body-app-title">Productos filtrados: {{ countFiltered }}</p>
+             </div>
+        </div>
+    </div>
+</div>
